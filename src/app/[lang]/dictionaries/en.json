@@ -1,30 +1,217 @@
 {
-  "meta": { "homeTitle": "DeliveryDesk Demo – request a courier delivery and track it", "homeDesc": "Demo courier service: request a delivery, get a private tracking link with an estimated window and follow a simulated map.", "trackTitle": "Track your delivery", "driverTitle": "Driver jobs" },
-  "nav": { "request": "Request a delivery", "track": "Track my delivery", "admin": "Staff login", "language": "Language" },
-  "demoBanner": "Demo website – fictional courier. Map positions are simulated (no GPS, no real tracking) and times are estimates, not promises.",
+  "meta": {
+    "homeTitle": "FieldOps Demo – request a service visit and follow it",
+    "homeDesc": "Demo field service company: request a visit, get a private progress link with the appointment window and read what was done."
+  },
+  "nav": {
+    "request": "Request a visit",
+    "admin": "Staff login",
+    "language": "Language"
+  },
+  "demoBanner": "Demo website – fictional field service company. Nobody is tracked: technicians update their status by hand, and appointment windows are plans, not promises.",
+  "footer": {
+    "demo": "FieldOps is a portfolio demo. All businesses and data are fictional; nothing is tracked.",
+    "privacy": "Privacy notice (placeholder)"
+  },
   "home": {
-    "title": "Request a delivery", "lead": "Tell us where to pick up and where to deliver. You get a private tracking link with an estimated delivery window.", "you": "Your details", "name": "Your name", "email": "Email", "route": "Route", "pickup": "Pickup address", "drop": "Delivery address", "zone": "Delivery zone", "note": "Note for the driver (optional)", "fee": "Fee depends on the zone and is shown next to it.", "submit": "Request delivery", "submitting": "Sending…", "demoNote": "Demo: no email is sent, nothing is charged and the map uses simulated coordinates.",
-    "errors": { "INVALID": "Please check the form: names need 2 characters, addresses 5 characters and the email must be valid.", "NOT_FOUND": "That zone does not exist.", "INACTIVE": "We are not delivering to that zone right now.", "generic": "Something went wrong. Please try again." }
+    "title": "Request a service visit",
+    "lead": "Tell us what is wrong and where. You get a private link to follow the job, the appointment window and what was done.",
+    "you": "Your details",
+    "name": "Your name",
+    "email": "Email",
+    "job": "The job",
+    "service": "Service",
+    "minutes": "about {min} min",
+    "address": "Site address",
+    "description": "What is the problem?",
+    "submit": "Request visit",
+    "submitting": "Sending…",
+    "demoNote": "Demo: no email is sent and nothing is charged.",
+    "privacyNote": "We only keep your name, email, the site address and your description, to do this job.",
+    "errors": {
+      "INVALID": "Please check the form: names need 2 characters, the address 5, the description 10 and the email must be valid.",
+      "NOT_FOUND": "That service does not exist.",
+      "INACTIVE": "We are not offering that service right now.",
+      "generic": "Something went wrong. Please try again."
+    }
   },
   "track": {
-    "title": "Your delivery", "thanks": "Thank you, your delivery is requested. Keep this page to follow it.", "no": "Delivery", "status": "Status", "window": "Estimated delivery window: {from} – {to}", "windowNote": "This is an estimate based on distance and a pickup buffer, not a promise.", "late": "This delivery is taking longer than estimated.", "driver": "Your driver: {name} ({vehicle})", "noDriver": "A driver has not been assigned yet.", "from": "From", "to": "To", "fee": "Delivery fee", "map": "Simulated positions – not real GPS. Map data © OpenStreetMap contributors.", "mapNote": "Pickup (P), delivery address (D) and the vehicle (V, only while on the way). The vehicle position is simulated.", "history": "History", "received": "Received by {name}", "failed": "Delivery attempt failed: {reason}", "position": "Simulated position {n} of {total}", "keep": "Keep this private link:", "demoNote": "Demo: this page refreshes every few seconds.",
-    "steps": { "PENDING": "Request received", "ASSIGNED": "Driver assigned", "ACCEPTED": "Driver accepted", "PICKED_UP": "Picked up", "IN_TRANSIT": "On the way", "DELIVERED": "Delivered", "FAILED": "Attempt failed", "RETURNED": "Returned to sender", "CANCELLED": "Cancelled" }
+    "title": "Your service visit",
+    "thanks": "Thank you, your request is received. Keep this page to follow the job.",
+    "keep": "Keep this private link:",
+    "service": "Service",
+    "address": "Site",
+    "description": "Problem",
+    "window": "Appointment window: {from} – {to}",
+    "windowNote": "The technician arrives somewhere inside this window. It is a plan, not a promise.",
+    "noWindow": "No appointment yet: we will plan one and this page will show it.",
+    "overdue": "The window has passed and the technician has not arrived yet. We are sorry for the delay.",
+    "technician": "Your technician: {name}",
+    "noTechnician": "A technician has not been assigned yet.",
+    "checklist": "Checklist: {done} of {total} tasks done",
+    "summary": "What was done",
+    "cancelled": "Cancelled: {reason}",
+    "history": "History",
+    "demoNote": "Demo: this page refreshes every few seconds.",
+    "locationNote": "We never track the technician's location. The technician presses the buttons by hand when setting off and when arriving.",
+    "steps": {
+      "REQUESTED": "Request received",
+      "SCHEDULED": "Appointment planned",
+      "EN_ROUTE": "Technician on the way",
+      "ON_SITE": "Technician on site",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled"
+    }
   },
-  "manage": { "title": "Track my delivery", "lead": "Paste your private link or code.", "code": "Tracking link or code", "go": "Open tracking" },
-  "footer": { "demo": "DeliveryDesk is a portfolio demo. All businesses and data are fictional; map positions are simulated.", "privacy": "Privacy notice (placeholder)" },
-  "login": { "title": "Staff login", "email": "Email", "password": "Password", "submit": "Sign in", "demoHint": "Demo accounts: owner@deliverydesk.demo, dispatch@deliverydesk.demo or driver1@deliverydesk.demo, password demo1234", "invalid": "Wrong email or password." },
-  "driver": { "title": "Your jobs", "hello": "Hello {name}", "none": "No jobs right now.", "noProfile": "This login is not linked to a driver profile.", "pickup": "Pick up", "drop": "Deliver to", "customer": "Customer", "note": "Note", "window": "Window", "accept": "Accept job", "pickedUp": "Picked up", "start": "Start driving", "simulate": "Simulate next position", "arrived": "Arrived at the delivery address.", "deliver": "Delivered", "recipient": "Received by", "fail": "Could not deliver", "reason": "Reason", "returned": "Mark returned to sender", "position": "Simulated position {n} of {total}", "simulatedNote": "Positions are simulated: there is no background GPS tracking.", "done": "Done.", "failedWaiting": "Delivery failed: bring the parcel back, then mark it returned." },
+  "login": {
+    "title": "Staff login",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "demoHint": "Demo accounts: owner@fieldops.demo, dispatch@fieldops.demo or tech1@fieldops.demo, password demo1234",
+    "invalid": "Wrong email or password."
+  },
+  "tech": {
+    "title": "Your visits",
+    "hello": "Hello {name}",
+    "none": "No visits planned right now.",
+    "noProfile": "This login is not linked to a technician profile.",
+    "address": "Address",
+    "description": "Problem",
+    "window": "Window",
+    "start": "I'm on my way",
+    "arrive": "I've arrived",
+    "checklist": "Checklist",
+    "notes": "Notes (internal)",
+    "notePlaceholder": "Write a note for the office…",
+    "addNote": "Add note",
+    "draftKept": "Draft kept on this device until you send it.",
+    "photos": "Photos (optional)",
+    "photoLabel": "Add a photo",
+    "photoHint": "JPEG, PNG or WebP, up to 600 KB, at most 3.",
+    "addPhoto": "Add photo",
+    "summary": "Summary for the customer",
+    "complete": "Complete the job",
+    "connectivity": "This page needs an internet connection to save. Notes you are typing are kept on this device until you send them; nothing else is stored offline.",
+    "offline": "You are offline. Nothing is saved until the connection is back; your note draft stays on this device.",
+    "locationNote": "Your location is never tracked. The buttons are the only status updates.",
+    "done": "Done.",
+    "notYet": "Tick every task before completing."
+  },
   "admin": {
-    "nav": { "dashboard": "Dashboard", "deliveries": "Deliveries", "map": "Map", "drivers": "Drivers", "zones": "Zones", "activity": "Activity", "signOut": "Sign out" },
-    "dashboard": { "title": "Dispatcher dashboard", "active": "Active deliveries", "pending": "Waiting for a driver", "late": "Late jobs", "rate": "Completion rate (7 days)", "delivered": "Delivered (7 days)", "failed": "Failed or returned (7 days)", "workload": "Driver workload", "driver": "Driver", "holding": "Jobs now", "capacity": "Capacity", "none": "Nothing yet." },
-    "deliveries": { "title": "Deliveries", "filter": "Filter", "all": "All statuses", "no": "No.", "customer": "Customer", "zone": "Zone", "status": "Status", "driver": "Driver", "window": "Window", "empty": "No deliveries.", "new": "Create a delivery (phone order)", "assignTo": "Assign to", "assign": "Assign", "unassigned": "Unassigned", "open": "Open", "create": "Create", "late": "late" },
-    "detail": { "title": "Delivery", "back": "Back to deliveries", "pickup": "Pickup", "drop": "Delivery address", "fee": "Fee", "zone": "Zone", "distance": "Simulated distance", "window": "Estimated window", "assignTitle": "Driver", "history": "History", "actions": "On the driver's behalf", "accept": "Accept", "pickedUp": "Picked up", "start": "Start driving", "simulate": "Simulate next position", "deliver": "Delivered", "recipient": "Received by", "fail": "Failed", "reason": "Reason", "returned": "Mark returned", "cancel": "Cancel delivery", "track": "Customer tracking page", "done": "Done.", "arrivedNote": "At the delivery address (simulated)." },
-    "map": { "title": "Live map (simulated)", "legend": "P pickup · D delivery address · V vehicle (simulated, only while on the way)", "none": "No active deliveries.", "simulated": "Simulated positions – not real GPS. Map data © OpenStreetMap contributors." },
-    "drivers": { "title": "Drivers", "name": "Name", "vehicle": "Vehicle", "capacity": "Capacity (jobs at once)", "active": "Active", "save": "Save", "add": "Add a driver", "create": "Create", "login": "Login", "none": "no login linked", "note": "Lowering the capacity never takes jobs away; a driver with jobs cannot be deactivated." },
-    "zones": { "title": "Delivery zones", "name": "Name", "fee": "Fee (EUR)", "active": "Active", "lat": "Centre latitude (simulated)", "lon": "Centre longitude (simulated)", "save": "Save", "add": "Add a zone", "create": "Create", "note": "New fees apply to new deliveries only." },
-    "activity": { "title": "Activity history", "empty": "No activity yet." },
-    "errors": { "INVALID": "Invalid input.", "NOT_FOUND": "Not found.", "INACTIVE": "{sku} is not active.", "DRIVER_FULL": "{sku} already has the maximum number of jobs.", "BAD_STATE": "That is not possible in the delivery's current state.", "WRONG_DRIVER": "That job belongs to another driver.", "NOT_ARRIVED": "The vehicle has not reached the delivery address yet (simulate the remaining positions).", "SAME_DRIVER": "That driver is already assigned.", "DUPLICATE": "{sku} already exists." },
-    "forbidden": "You do not have access to this page."
+    "nav": {
+      "dashboard": "Dashboard",
+      "jobs": "Jobs",
+      "schedule": "Schedule",
+      "technicians": "Technicians",
+      "services": "Services",
+      "activity": "Activity",
+      "signOut": "Sign out"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "open": "Open jobs",
+      "unscheduled": "Waiting for a date",
+      "today": "Appointments today",
+      "overdue": "Overdue",
+      "completed": "Completed",
+      "rate": "Completion rate",
+      "workload": "Technician workload",
+      "technician": "Technician",
+      "holding": "Open appointments",
+      "todayJobs": "today"
+    },
+    "jobs": {
+      "title": "Jobs",
+      "filter": "Filter",
+      "all": "All statuses",
+      "no": "No.",
+      "customer": "Customer",
+      "service": "Service",
+      "status": "Status",
+      "technician": "Technician",
+      "appointment": "Appointment",
+      "empty": "No jobs.",
+      "new": "Create a job (phone request)",
+      "create": "Create",
+      "open": "Open",
+      "overdue": "overdue",
+      "unassigned": "Unassigned"
+    },
+    "detail": {
+      "title": "Job",
+      "back": "Back to jobs",
+      "site": "Site",
+      "duration": "Planned duration",
+      "scheduleTitle": "Appointment",
+      "technician": "Technician",
+      "start": "Start (Brussels time)",
+      "startHelp": "Enter the local time in Belgium. The window ends after the service's planned duration.",
+      "schedule": "Schedule",
+      "reschedule": "Reschedule",
+      "cancel": "Cancel job",
+      "reason": "Reason",
+      "checklist": "Checklist",
+      "notes": "Notes",
+      "noNotes": "No notes yet.",
+      "addNote": "Add note",
+      "photos": "Photos",
+      "noPhotos": "No photos.",
+      "history": "History",
+      "track": "Customer progress page",
+      "done": "Done.",
+      "summary": "Completion summary"
+    },
+    "schedule": {
+      "title": "Schedule",
+      "empty": "No appointments planned.",
+      "note": "Appointments that are planned or in progress, per technician. One technician can never hold two overlapping appointments."
+    },
+    "technicians": {
+      "title": "Technicians",
+      "name": "Name",
+      "skills": "Skills",
+      "active": "Active",
+      "save": "Save",
+      "add": "Add a technician",
+      "create": "Create",
+      "login": "Login",
+      "none": "no login linked",
+      "note": "A technician with open appointments cannot be deactivated. Logins are created by the owner outside this demo."
+    },
+    "services": {
+      "title": "Services",
+      "name": "Name",
+      "duration": "Duration (minutes)",
+      "checklist": "Checklist",
+      "checklistHelp": "One task per line, 1–12 tasks.",
+      "active": "Active",
+      "save": "Save",
+      "add": "Add a service",
+      "create": "Create",
+      "note": "A new checklist applies to new jobs only; existing jobs keep their own tasks."
+    },
+    "activity": {
+      "title": "Activity history",
+      "empty": "No activity yet."
+    },
+    "forbidden": "You do not have access to this page.",
+    "errors": {
+      "INVALID": "Please check the input: texts need the minimum length, the time must be a real local time and the checklist needs 1–12 tasks of 3–80 characters.",
+      "NOT_FOUND": "That item does not exist.",
+      "INACTIVE": "That item is switched off.",
+      "BAD_STATE": "This action is not possible in the current status.",
+      "WRONG_TECH": "This job is assigned to another technician.",
+      "TECH_BUSY": "That technician already has an appointment in this time slot.",
+      "TASKS_OPEN": "Tick every checklist task and write a summary before completing.",
+      "TOO_MANY_PHOTOS": "Three photos is the maximum for a job.",
+      "BAD_PHOTO": "Only JPEG, PNG or WebP images up to 600 KB are accepted, while on site.",
+      "DUPLICATE": "That name already exists.",
+      "PAST": "Choose a time in the future."
+    }
   },
-  "errors": { "notFound": "Page not found", "home": "Back to home" }
+  "errors": {
+    "notFound": "Page not found",
+    "home": "Back to home"
+  }
 }

@@ -12,15 +12,14 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const user = await requireUser(lang);
-  if (user.role === "DRIVER") redirect(`/${lang}/driver`); // drivers have their own mobile view
+  if (user.role === "TECH") redirect(`/${lang}/tech`); // technicians have their own mobile view
   const d = await getDictionary(lang);
   const n = d.admin.nav;
   const items = [
     ["", n.dashboard],
-    ["/deliveries", n.deliveries],
-    ["/map", n.map],
-    ["/drivers", n.drivers],
-    ...(user.role === "OWNER" ? [["/zones", n.zones], ["/activity", n.activity]] : []),
+    ["/jobs", n.jobs],
+    ["/schedule", n.schedule],
+    ...(user.role === "OWNER" ? [["/technicians", n.technicians], ["/services", n.services], ["/activity", n.activity]] : []),
   ];
   async function out() {
     "use server";

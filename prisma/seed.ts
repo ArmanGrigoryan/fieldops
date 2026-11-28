@@ -3,87 +3,85 @@ import { randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
-import { ROUTE_POINTS, estimateWindow, haversineKm, simulatedPoint, type Status } from "../src/lib/rules";
+import { windowEnd, type Status } from "../src/lib/rules";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DIRECT_URL ?? process.env.DATABASE_URL }) });
-
-const zones = [
-  { name: "Centre", fee: 450, lat: 50.8466, lon: 4.3528 },
-  { name: "North", fee: 600, lat: 50.88, lon: 4.36 },
-  { name: "South", fee: 600, lat: 50.815, lon: 4.34 },
-  { name: "East", fee: 650, lat: 50.845, lon: 4.41 },
-  { name: "West", fee: 650, lat: 50.85, lon: 4.29 },
-];
 const MIN = 60_000;
+
+const services = [
+  { name: "Boiler service", durationMin: 60, checklist: ["Check gas pressure", "Clean the burner", "Test safety valves", "Record readings"] },
+  { name: "Leak repair", durationMin: 90, checklist: ["Locate the leak", "Shut off and drain the section", "Repair or replace the part", "Pressure test", "Clean up the area"] },
+  { name: "Thermostat installation", durationMin: 45, checklist: ["Switch off power", "Mount and wire the thermostat", "Pair and test heating", "Show the customer how it works"] },
+  { name: "Electrical safety check", durationMin: 120, checklist: ["Inspect the fuse board", "Test earth continuity", "Test the sockets", "Write the safety report"] },
+];
 
 async function main() {
   await db.activityLog.deleteMany();
-  await db.deliveryEvent.deleteMany();
-  await db.delivery.deleteMany();
-  await db.driver.deleteMany();
-  await db.zone.deleteMany();
-  await db.setting.deleteMany();
+  await db.jobEvent.deleteMany();
+  await db.job.deleteMany();
+  await db.technician.deleteMany();
+  await db.serviceType.deleteMany();
   await db.user.deleteMany();
 
   const hash = await bcrypt.hash("demo1234", 10);
-  await db.user.create({ data: { email: "owner@deliverydesk.demo", name: "Demo Owner", passwordHash: hash, role: "OWNER" } });
-  await db.user.create({ data: { email: "dispatch@deliverydesk.demo", name: "Demo Dispatcher", passwordHash: hash, role: "STAFF" } });
-  const s = await db.setting.create({ data: { id: 1 } });
+  await db.user.create({ data: { email: "owner@fieldops.demo", name: "Demo Owner", passwordHash: hash, role: "OWNER" } });
+  await db.user.create({ data: { email: "dispatch@fieldops.demo", name: "Demo Dispatcher", passwordHash: hash, role: "STAFF" } });
 
-  const z: Record<string, { id: string; fee: number; lat: number; lon: number }> = {};
-  for (const x of zones) z[x.name] = { id: (await db.zone.create({ data: { name: x.name, feeCents: x.fee, lat: x.lat, lon: x.lon } })).id, fee: x.fee, lat: x.lat, lon: x.lon };
+  const st: Record<string, { id: string; name: string; durationMin: number; checklist: string[] }> = {};
+  for (const s of services) st[s.name] = await db.serviceType.create({ data: s });
 
-  const drivers: { id: string; name: string }[] = [];
-  const driverSpecs: [string, string, number][] = [["Sam Verbeek", "Cargo bike", 2], ["Noor Aziz", "Electric van", 4], ["Lars Peeters", "Scooter", 3]];
-  for (const [i, [name, vehicle, cap]] of driverSpecs.entries()) {
-    const u = await db.user.create({ data: { email: `driver${i + 1}@deliverydesk.demo`, name, passwordHash: hash, role: "DRIVER" } });
-    drivers.push({ id: (await db.driver.create({ data: { name, vehicle, capacity: cap, userId: u.id } })).id, name });
+  const techSpecs: [string, string][] = [["Ilse Janssens", "Heating, boilers"], ["Omar Haddad", "Plumbing, leaks"], ["Pieter De Vos", "Electrics, smart home"]];
+  const techs: { id: string; name: string }[] = [];
+  for (const [i, [name, skills]] of techSpecs.entries()) {
+    const u = await db.user.create({ data: { email: `tech${i + 1}@fieldops.demo`, name, passwordHash: hash, role: "TECH" } });
+    techs.push({ id: (await db.technician.create({ data: { name, skills, userId: u.id } })).id, name });
   }
 
   const now = Date.now();
-  const ago = (m: number) => new Date(now - m * MIN);
+  const from = (m: number) => new Date(now + m * MIN);
   let n = 0;
-  type Spec = { zone: string; customer: string; status: Status; driver?: number; createdMinAgo: number; pos?: number; recipient?: string; fail?: string; note?: string };
+  type Spec = { service: string; customer: string; status: Status; tech?: number; startMin?: number; done?: number; note?: string; summary?: string; reason?: string; photo?: boolean };
+  const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==", "base64");
+  const PATH: Status[] = ["REQUESTED", "SCHEDULED", "EN_ROUTE", "ON_SITE", "COMPLETED"];
+
   const mk = async (sp: Spec) => {
     n++;
-    const zone = z[sp.zone];
-    const pickupAddress = `${10 + n} Depot Avenue, Brussels`;
-    const dropAddress = `${20 + n} ${sp.zone} Street, Brussels`;
-    const pickup = simulatedPoint(pickupAddress, { lat: s.depotLat, lon: s.depotLon }, 1);
-    const drop = simulatedPoint(dropAddress, { lat: zone.lat, lon: zone.lon }, 1.5);
-    const km = Math.round(haversineKm(pickup, drop) * 100) / 100;
-    const created = ago(sp.createdMinAgo);
-    const w = estimateWindow(created, km, s.speedKmh, s.bufferMinutes, s.windowMinutes);
-    const path: Status[] = ["PENDING", "ASSIGNED", "ACCEPTED", "PICKED_UP", "IN_TRANSIT"];
-    const chain: Status[] = sp.status === "CANCELLED" ? ["PENDING", "ASSIGNED"] : sp.status === "DELIVERED" ? [...path, "DELIVERED"] : sp.status === "FAILED" ? [...path, "FAILED"] : sp.status === "RETURNED" ? [...path, "FAILED", "RETURNED"] : path.slice(0, path.indexOf(sp.status) + 1);
-    const full = sp.status === "CANCELLED" ? [...chain, "CANCELLED" as Status] : chain;
-    const d = await db.delivery.create({
+    const s = st[sp.service];
+    const start = sp.startMin === undefined ? null : from(sp.startMin);
+    const end = start ? windowEnd(start, s.durationMin) : null;
+    const created = from((sp.startMin ?? 0) - 24 * 60);
+    const chain: Status[] = sp.status === "CANCELLED" ? ["REQUESTED", ...(sp.tech !== undefined ? (["SCHEDULED"] as Status[]) : []), "CANCELLED"] : PATH.slice(0, PATH.indexOf(sp.status) + 1);
+    const job = await db.job.create({
       data: {
-        token: randomBytes(18).toString("base64url"), customerName: sp.customer, customerEmail: `demo.customer${n}@example.com`, pickupAddress, dropAddress, note: sp.note ?? null,
-        zoneId: zone.id, feeCents: zone.fee, pickupLat: pickup.lat, pickupLon: pickup.lon, dropLat: drop.lat, dropLon: drop.lon, distanceKm: km, status: sp.status,
-        driverId: sp.driver == null ? null : drivers[sp.driver].id, windowStart: w.start, windowEnd: w.end,
-        positionIndex: sp.status === "DELIVERED" || sp.status === "FAILED" || sp.status === "RETURNED" ? ROUTE_POINTS - 1 : sp.pos ?? 0, recipientName: sp.recipient ?? null, failReason: sp.fail ?? null, createdAt: created,
-        events: { create: full.map((to, i) => ({ fromStatus: i === 0 ? null : full[i - 1], toStatus: to, actor: i === 0 ? "customer" : i === 1 ? "dispatch@deliverydesk.demo" : drivers[sp.driver ?? 0].name, note: to === "DELIVERED" ? `Received by ${sp.recipient}` : to === "FAILED" ? sp.fail : null, createdAt: new Date(created.getTime() + i * 4 * MIN) })) },
+        token: randomBytes(18).toString("base64url"), customerName: sp.customer, customerEmail: `demo.customer${n}@example.com`,
+        siteAddress: `${20 + n} Sample Street, Brussels`, description: sp.note ?? `${s.name}: demo request number ${n}`, serviceTypeId: s.id,
+        status: sp.status, technicianId: sp.tech === undefined ? null : techs[sp.tech].id, startsAt: start, endsAt: end, createdAt: created,
+        completionSummary: sp.summary ?? null, cancelReason: sp.reason ?? null, completedAt: sp.status === "COMPLETED" ? from((sp.startMin ?? 0) + s.durationMin) : null,
+        tasks: { create: s.checklist.map((label, position) => ({ label, position, done: sp.status === "COMPLETED" || (sp.done !== undefined && position < sp.done) })) },
       },
     });
-    return d;
+    for (const [i, to] of chain.entries()) {
+      await db.jobEvent.create({ data: { jobId: job.id, fromStatus: i === 0 ? null : chain[i - 1], toStatus: to, actor: i === 0 ? "customer" : "dispatch@fieldops.demo", note: to === "COMPLETED" ? sp.summary : to === "CANCELLED" ? sp.reason : null, createdAt: new Date(created.getTime() + i * 5 * MIN) } });
+    }
+    if (sp.status === "ON_SITE") await db.jobNote.create({ data: { jobId: job.id, author: "tech", text: "Customer says it started after the last cold night." } });
+    if (sp.photo) await db.jobPhoto.create({ data: { jobId: job.id, mime: "image/png", bytes: PNG, sizeBytes: PNG.length, author: "tech" } });
   };
 
-  await mk({ zone: "Centre", customer: "Maya Peeters", status: "PENDING", createdMinAgo: 4, note: "Fragile: glass" });
-  await mk({ zone: "North", customer: "Jonas Willems", status: "PENDING", createdMinAgo: 2 });
-  await mk({ zone: "East", customer: "Eline Maes", status: "ASSIGNED", driver: 1, createdMinAgo: 9 });
-  await mk({ zone: "Centre", customer: "Ravi Patel", status: "ACCEPTED", driver: 2, createdMinAgo: 14 });
-  await mk({ zone: "South", customer: "Chloé Martin", status: "PICKED_UP", driver: 1, createdMinAgo: 22 });
-  await mk({ zone: "West", customer: "Dirk Janssens", status: "IN_TRANSIT", driver: 0, pos: 2, createdMinAgo: 30 });
-  await mk({ zone: "North", customer: "Fatima Zahra", status: "IN_TRANSIT", driver: 1, pos: 4, createdMinAgo: 95 }); // late: its window has passed
-  await mk({ zone: "Centre", customer: "Tom De Smet", status: "DELIVERED", driver: 1, createdMinAgo: 150, recipient: "Tom De Smet" });
-  await mk({ zone: "East", customer: "Ines Claes", status: "DELIVERED", driver: 2, createdMinAgo: 260, recipient: "Neighbour (no. 22)" });
-  await mk({ zone: "South", customer: "Pablo Ruiz", status: "DELIVERED", driver: 0, createdMinAgo: 24 * 60 + 40, recipient: "Pablo Ruiz" });
-  await mk({ zone: "North", customer: "Sofie Hermans", status: "FAILED", driver: 2, createdMinAgo: 60, fail: "Nobody home" });
-  await mk({ zone: "West", customer: "Karim Bensaid", status: "RETURNED", driver: 0, createdMinAgo: 2 * 24 * 60, fail: "Address not found" });
-  await mk({ zone: "Centre", customer: "Anna Vermeer", status: "CANCELLED", driver: 1, createdMinAgo: 180 });
+  // Open work, relative to "now" (re-run the seed to refresh).
+  await mk({ service: "Leak repair", customer: "Anna Vermeulen", status: "REQUESTED", note: "Water drips from the pipe under the kitchen sink" });
+  await mk({ service: "Thermostat installation", customer: "Bram Claes", status: "REQUESTED", note: "Replace our old dial thermostat with a smart one" });
+  await mk({ service: "Boiler service", customer: "Chloé Martin", status: "SCHEDULED", tech: 0, startMin: 60 });
+  await mk({ service: "Electrical safety check", customer: "David Peeters", status: "SCHEDULED", tech: 2, startMin: 180 });
+  await mk({ service: "Leak repair", customer: "Eva Lambert", status: "SCHEDULED", tech: 1, startMin: 24 * 60 + 60 });
+  await mk({ service: "Boiler service", customer: "Fatima El Amrani", status: "SCHEDULED", tech: 0, startMin: -240 }); // overdue: window ended, technician never set off
+  await mk({ service: "Thermostat installation", customer: "Gert Willems", status: "EN_ROUTE", tech: 2, startMin: -5 });
+  await mk({ service: "Leak repair", customer: "Hanne Jacobs", status: "ON_SITE", tech: 1, startMin: -20, done: 2, note: "Radiator valve leaks when the heating is on", photo: true });
+  // Finished work.
+  await mk({ service: "Boiler service", customer: "Ines Dupont", status: "COMPLETED", tech: 0, startMin: -26 * 60, summary: "Serviced the boiler, replaced one gasket, all readings normal." });
+  await mk({ service: "Electrical safety check", customer: "Jonas Mertens", status: "COMPLETED", tech: 2, startMin: -50 * 60, summary: "Fuse board and sockets tested, one loose socket fixed, report sent." });
+  await mk({ service: "Leak repair", customer: "Karin Smets", status: "CANCELLED", tech: 1, startMin: 48 * 60, reason: "Customer fixed it themselves" });
 
-  console.log(`Seeded: ${zones.length} zones, ${drivers.length} drivers, ${n} deliveries in every state. Logins: owner@deliverydesk.demo / dispatch@deliverydesk.demo / driver1@deliverydesk.demo (Sam) / driver2@deliverydesk.demo (Noor) / driver3@deliverydesk.demo (Lars), password demo1234. All coordinates are simulated.`);
+  console.log(`Seeded: ${services.length} services, ${techs.length} technicians, ${n} jobs in every state. Logins: owner@fieldops.demo / dispatch@fieldops.demo / tech1@fieldops.demo (Ilse) / tech2@fieldops.demo (Omar) / tech3@fieldops.demo (Pieter), password demo1234. Locations are plain addresses; nothing is tracked.`);
 }
 
 main().finally(() => db.$disconnect());

@@ -1,30 +1,217 @@
 {
-  "meta": { "homeTitle": "DeliveryDesk Demo – vraag een koerierslevering aan en volg ze", "homeDesc": "Demo-koerierdienst: vraag een levering aan, krijg een privé trackinglink met een geschat leververtrek en volg een gesimuleerde kaart.", "trackTitle": "Volg je levering", "driverTitle": "Chauffeursopdrachten" },
-  "nav": { "request": "Levering aanvragen", "track": "Mijn levering volgen", "admin": "Personeel inloggen", "language": "Taal" },
-  "demoBanner": "Demowebsite – fictieve koerierdienst. Kaartposities zijn gesimuleerd (geen gps, geen echte tracking) en tijden zijn inschattingen, geen beloftes.",
+  "meta": {
+    "homeTitle": "FieldOps Demo – vraag een interventie aan en volg ze",
+    "homeDesc": "Demo-bedrijf voor technische interventies: vraag een bezoek aan, krijg een privélink met het afsprakenvenster en lees wat er gedaan is."
+  },
+  "nav": {
+    "request": "Bezoek aanvragen",
+    "admin": "Personeel",
+    "language": "Taal"
+  },
+  "demoBanner": "Demowebsite – fictief bedrijf voor technische interventies. Niemand wordt gevolgd: technici passen hun status zelf aan en afsprakenvensters zijn plannen, geen beloftes.",
+  "footer": {
+    "demo": "FieldOps is een portfolio-demo. Alle bedrijven en gegevens zijn fictief; niets wordt gevolgd.",
+    "privacy": "Privacyverklaring (plaatshouder)"
+  },
   "home": {
-    "title": "Vraag een levering aan", "lead": "Vertel ons waar we moeten ophalen en waar we moeten leveren. Je krijgt een privé trackinglink met een geschat leverperiode.", "you": "Jouw gegevens", "name": "Je naam", "email": "E-mail", "route": "Traject", "pickup": "Ophaaladres", "drop": "Leveradres", "zone": "Leverzone", "note": "Opmerking voor de chauffeur (optioneel)", "fee": "Het tarief hangt af van de zone en staat ernaast.", "submit": "Levering aanvragen", "submitting": "Versturen…", "demoNote": "Demo: er wordt geen e-mail verstuurd, niets aangerekend en de kaart gebruikt gesimuleerde coördinaten.",
-    "errors": { "INVALID": "Controleer het formulier: namen hebben 2 tekens nodig, adressen 5 tekens en het e-mailadres moet geldig zijn.", "NOT_FOUND": "Die zone bestaat niet.", "INACTIVE": "We leveren op dit moment niet in die zone.", "generic": "Er ging iets mis. Probeer het opnieuw." }
+    "title": "Vraag een interventie aan",
+    "lead": "Vertel ons wat er mis is en waar. Je krijgt een privélink om de opdracht, het afsprakenvenster en wat er gedaan is te volgen.",
+    "you": "Jouw gegevens",
+    "name": "Jouw naam",
+    "email": "E-mail",
+    "job": "De opdracht",
+    "service": "Dienst",
+    "minutes": "ongeveer {min} min",
+    "address": "Adres van de plaats",
+    "description": "Wat is het probleem?",
+    "submit": "Bezoek aanvragen",
+    "submitting": "Bezig met verzenden…",
+    "demoNote": "Demo: er wordt geen e-mail verstuurd en niets aangerekend.",
+    "privacyNote": "We bewaren enkel je naam, e-mail, het adres en je beschrijving om deze opdracht uit te voeren.",
+    "errors": {
+      "INVALID": "Controleer het formulier: namen hebben 2 tekens nodig, het adres 5, de beschrijving 10 en het e-mailadres moet geldig zijn.",
+      "NOT_FOUND": "Die dienst bestaat niet.",
+      "INACTIVE": "We bieden die dienst nu niet aan.",
+      "generic": "Er ging iets mis. Probeer het opnieuw."
+    }
   },
   "track": {
-    "title": "Jouw levering", "thanks": "Bedankt, je levering is aangevraagd. Bewaar deze pagina om ze te volgen.", "no": "Levering", "status": "Status", "window": "Geschat leverperiode: {from} – {to}", "windowNote": "Dit is een schatting op basis van afstand en een ophaalmarge, geen belofte.", "late": "Deze levering duurt langer dan geschat.", "driver": "Je chauffeur: {name} ({vehicle})", "noDriver": "Er is nog geen chauffeur toegewezen.", "from": "Van", "to": "Naar", "fee": "Leveringskost", "map": "Gesimuleerde posities – geen echte gps. Kaartgegevens © OpenStreetMap-bijdragers.", "mapNote": "Ophaling (P), leveradres (D) en het voertuig (V, enkel onderweg). De voertuigpositie is gesimuleerd.", "history": "Geschiedenis", "received": "Ontvangen door {name}", "failed": "Leverpoging mislukt: {reason}", "position": "Gesimuleerde positie {n} van {total}", "keep": "Bewaar deze privélink:", "demoNote": "Demo: deze pagina ververst om de paar seconden.",
-    "steps": { "PENDING": "Aanvraag ontvangen", "ASSIGNED": "Chauffeur toegewezen", "ACCEPTED": "Chauffeur heeft aanvaard", "PICKED_UP": "Opgehaald", "IN_TRANSIT": "Onderweg", "DELIVERED": "Geleverd", "FAILED": "Poging mislukt", "RETURNED": "Teruggestuurd naar afzender", "CANCELLED": "Geannuleerd" }
+    "title": "Jouw interventie",
+    "thanks": "Bedankt, je aanvraag is ontvangen. Bewaar deze pagina om de opdracht te volgen.",
+    "keep": "Bewaar deze privélink:",
+    "service": "Dienst",
+    "address": "Plaats",
+    "description": "Probleem",
+    "window": "Afsprakenvenster: {from} – {to}",
+    "windowNote": "De technicus komt ergens binnen dit venster. Het is een plan, geen belofte.",
+    "noWindow": "Nog geen afspraak: we plannen er een en deze pagina toont ze.",
+    "overdue": "Het venster is voorbij en de technicus is nog niet aangekomen. Onze excuses voor de vertraging.",
+    "technician": "Jouw technicus: {name}",
+    "noTechnician": "Er is nog geen technicus toegewezen.",
+    "checklist": "Checklist: {done} van {total} taken gedaan",
+    "summary": "Wat er gedaan is",
+    "cancelled": "Geannuleerd: {reason}",
+    "history": "Geschiedenis",
+    "demoNote": "Demo: deze pagina ververst om de paar seconden.",
+    "locationNote": "We volgen de locatie van de technicus nooit. De technicus drukt zelf op de knoppen bij vertrek en aankomst.",
+    "steps": {
+      "REQUESTED": "Aanvraag ontvangen",
+      "SCHEDULED": "Afspraak gepland",
+      "EN_ROUTE": "Technicus onderweg",
+      "ON_SITE": "Technicus ter plaatse",
+      "COMPLETED": "Afgerond",
+      "CANCELLED": "Geannuleerd"
+    }
   },
-  "manage": { "title": "Mijn levering volgen", "lead": "Plak je privélink of code.", "code": "Trackinglink of code", "go": "Tracking openen" },
-  "footer": { "demo": "DeliveryDesk is een portfolio-demo. Alle bedrijven en gegevens zijn fictief; kaartposities zijn gesimuleerd.", "privacy": "Privacyverklaring (plaatshouder)" },
-  "login": { "title": "Personeel inloggen", "email": "E-mail", "password": "Wachtwoord", "submit": "Inloggen", "demoHint": "Demoaccounts: owner@deliverydesk.demo, dispatch@deliverydesk.demo of driver1@deliverydesk.demo, wachtwoord demo1234", "invalid": "Verkeerd e-mailadres of wachtwoord." },
-  "driver": { "title": "Jouw opdrachten", "hello": "Hallo {name}", "none": "Op dit moment geen opdrachten.", "noProfile": "Deze login is niet gekoppeld aan een chauffeursprofiel.", "pickup": "Ophalen", "drop": "Leveren aan", "customer": "Klant", "note": "Opmerking", "window": "Leverperiode", "accept": "Opdracht aanvaarden", "pickedUp": "Opgehaald", "start": "Begin met rijden", "simulate": "Simuleer volgende positie", "arrived": "Aangekomen op het leveradres.", "deliver": "Geleverd", "recipient": "Ontvangen door", "fail": "Kon niet leveren", "reason": "Reden", "returned": "Markeer als teruggebracht", "position": "Gesimuleerde positie {n} van {total}", "simulatedNote": "Posities zijn gesimuleerd: er is geen gps-tracking op de achtergrond.", "done": "Klaar.", "failedWaiting": "Levering mislukt: breng het pakket terug en markeer het dan als teruggebracht." },
+  "login": {
+    "title": "Personeel inloggen",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "submit": "Aanmelden",
+    "demoHint": "Demo-accounts: owner@fieldops.demo, dispatch@fieldops.demo of tech1@fieldops.demo, wachtwoord demo1234",
+    "invalid": "Verkeerd e-mailadres of wachtwoord."
+  },
+  "tech": {
+    "title": "Jouw bezoeken",
+    "hello": "Hallo {name}",
+    "none": "Momenteel geen bezoeken gepland.",
+    "noProfile": "Deze login is niet gekoppeld aan een technicusprofiel.",
+    "address": "Adres",
+    "description": "Probleem",
+    "window": "Venster",
+    "start": "Ik ben onderweg",
+    "arrive": "Ik ben aangekomen",
+    "checklist": "Checklist",
+    "notes": "Notities (intern)",
+    "notePlaceholder": "Schrijf een notitie voor het kantoor…",
+    "addNote": "Notitie toevoegen",
+    "draftKept": "Concept blijft op dit toestel tot je het verstuurt.",
+    "photos": "Foto's (optioneel)",
+    "photoLabel": "Foto toevoegen",
+    "photoHint": "JPEG, PNG of WebP, tot 600 KB, maximaal 3.",
+    "addPhoto": "Foto toevoegen",
+    "summary": "Samenvatting voor de klant",
+    "complete": "Opdracht afronden",
+    "connectivity": "Deze pagina heeft internet nodig om op te slaan. Notities die je typt blijven op dit toestel tot je ze verstuurt; verder wordt niets offline bewaard.",
+    "offline": "Je bent offline. Niets wordt opgeslagen tot de verbinding terug is; je notitieconcept blijft op dit toestel.",
+    "locationNote": "Je locatie wordt nooit gevolgd. De knoppen zijn de enige statusupdates.",
+    "done": "Klaar.",
+    "notYet": "Vink alle taken af voor je afrondt."
+  },
   "admin": {
-    "nav": { "dashboard": "Dashboard", "deliveries": "Leveringen", "map": "Kaart", "drivers": "Chauffeurs", "zones": "Zones", "activity": "Activiteit", "signOut": "Uitloggen" },
-    "dashboard": { "title": "Dispatcher-dashboard", "active": "Actieve leveringen", "pending": "Wacht op een chauffeur", "late": "Late klussen", "rate": "Slaagpercentage (7 dagen)", "delivered": "Geleverd (7 dagen)", "failed": "Mislukt of teruggestuurd (7 dagen)", "workload": "Werklast chauffeurs", "driver": "Chauffeur", "holding": "Klussen nu", "capacity": "Capaciteit", "none": "Nog niets." },
-    "deliveries": { "title": "Leveringen", "filter": "Filteren", "all": "Alle statussen", "no": "Nr.", "customer": "Klant", "zone": "Zone", "status": "Status", "driver": "Chauffeur", "window": "Leverperiode", "empty": "Geen leveringen.", "new": "Levering aanmaken (telefonische bestelling)", "assignTo": "Toewijzen aan", "assign": "Toewijzen", "unassigned": "Niet toegewezen", "open": "Openen", "create": "Aanmaken", "late": "te laat" },
-    "detail": { "title": "Levering", "back": "Terug naar leveringen", "pickup": "Ophaling", "drop": "Leveradres", "fee": "Tarief", "zone": "Zone", "distance": "Gesimuleerde afstand", "window": "Geschat leverperiode", "assignTitle": "Chauffeur", "history": "Geschiedenis", "actions": "Namens de chauffeur", "accept": "Aanvaarden", "pickedUp": "Opgehaald", "start": "Begin met rijden", "simulate": "Simuleer volgende positie", "deliver": "Geleverd", "recipient": "Ontvangen door", "fail": "Mislukt", "reason": "Reden", "returned": "Markeer als teruggebracht", "cancel": "Levering annuleren", "track": "Trackingpagina van de klant", "done": "Klaar.", "arrivedNote": "Op het leveradres (gesimuleerd)." },
-    "map": { "title": "Live kaart (gesimuleerd)", "legend": "P ophaling · D leveradres · V voertuig (gesimuleerd, enkel onderweg)", "none": "Geen actieve leveringen.", "simulated": "Gesimuleerde posities – geen echte gps. Kaartgegevens © OpenStreetMap-bijdragers." },
-    "drivers": { "title": "Chauffeurs", "name": "Naam", "vehicle": "Voertuig", "capacity": "Capaciteit (klussen tegelijk)", "active": "Actief", "save": "Opslaan", "add": "Chauffeur toevoegen", "create": "Aanmaken", "login": "Login", "none": "geen login gekoppeld", "note": "De capaciteit verlagen neemt nooit klussen weg; een chauffeur met klussen kan niet gedeactiveerd worden." },
-    "zones": { "title": "Leverzones", "name": "Naam", "fee": "Tarief (EUR)", "active": "Actief", "lat": "Breedtegraad centrum (gesimuleerd)", "lon": "Lengtegraad centrum (gesimuleerd)", "save": "Opslaan", "add": "Zone toevoegen", "create": "Aanmaken", "note": "Nieuwe tarieven gelden enkel voor nieuwe leveringen." },
-    "activity": { "title": "Activiteitsgeschiedenis", "empty": "Nog geen activiteit." },
-    "errors": { "INVALID": "Ongeldige invoer.", "NOT_FOUND": "Niet gevonden.", "INACTIVE": "{sku} is niet actief.", "DRIVER_FULL": "{sku} heeft al het maximum aantal klussen.", "BAD_STATE": "Dat kan niet in de huidige status van de levering.", "WRONG_DRIVER": "Die klus hoort bij een andere chauffeur.", "NOT_ARRIVED": "Het voertuig is nog niet op het leveradres (simuleer de resterende posities).", "SAME_DRIVER": "Die chauffeur is al toegewezen.", "DUPLICATE": "{sku} bestaat al." },
-    "forbidden": "Je hebt geen toegang tot deze pagina."
+    "nav": {
+      "dashboard": "Overzicht",
+      "jobs": "Opdrachten",
+      "schedule": "Planning",
+      "technicians": "Technici",
+      "services": "Diensten",
+      "activity": "Activiteit",
+      "signOut": "Afmelden"
+    },
+    "dashboard": {
+      "title": "Overzicht",
+      "open": "Open opdrachten",
+      "unscheduled": "Wachten op een datum",
+      "today": "Afspraken vandaag",
+      "overdue": "Te laat",
+      "completed": "Afgerond",
+      "rate": "Afrondingspercentage",
+      "workload": "Werklast technici",
+      "technician": "Technicus",
+      "holding": "Open afspraken",
+      "todayJobs": "vandaag"
+    },
+    "jobs": {
+      "title": "Opdrachten",
+      "filter": "Filter",
+      "all": "Alle statussen",
+      "no": "Nr.",
+      "customer": "Klant",
+      "service": "Dienst",
+      "status": "Status",
+      "technician": "Technicus",
+      "appointment": "Afspraak",
+      "empty": "Geen opdrachten.",
+      "new": "Opdracht maken (telefonische aanvraag)",
+      "create": "Maken",
+      "open": "Openen",
+      "overdue": "te laat",
+      "unassigned": "Niet toegewezen"
+    },
+    "detail": {
+      "title": "Opdracht",
+      "back": "Terug naar opdrachten",
+      "site": "Plaats",
+      "duration": "Geplande duur",
+      "scheduleTitle": "Afspraak",
+      "technician": "Technicus",
+      "start": "Start (Brusselse tijd)",
+      "startHelp": "Geef de lokale tijd in België in. Het venster eindigt na de geplande duur van de dienst.",
+      "schedule": "Plannen",
+      "reschedule": "Herplannen",
+      "cancel": "Opdracht annuleren",
+      "reason": "Reden",
+      "checklist": "Checklist",
+      "notes": "Notities",
+      "noNotes": "Nog geen notities.",
+      "addNote": "Notitie toevoegen",
+      "photos": "Foto's",
+      "noPhotos": "Geen foto's.",
+      "history": "Geschiedenis",
+      "track": "Voortgangspagina van de klant",
+      "done": "Klaar.",
+      "summary": "Afrondingssamenvatting"
+    },
+    "schedule": {
+      "title": "Planning",
+      "empty": "Geen afspraken gepland.",
+      "note": "Geplande en lopende afspraken per technicus. Eén technicus kan nooit twee overlappende afspraken hebben."
+    },
+    "technicians": {
+      "title": "Technici",
+      "name": "Naam",
+      "skills": "Vaardigheden",
+      "active": "Actief",
+      "save": "Opslaan",
+      "add": "Technicus toevoegen",
+      "create": "Maken",
+      "login": "Login",
+      "none": "geen login gekoppeld",
+      "note": "Een technicus met open afspraken kan niet worden gedeactiveerd. Logins maakt de eigenaar buiten deze demo aan."
+    },
+    "services": {
+      "title": "Diensten",
+      "name": "Naam",
+      "duration": "Duur (minuten)",
+      "checklist": "Checklist",
+      "checklistHelp": "Eén taak per regel, 1–12 taken.",
+      "active": "Actief",
+      "save": "Opslaan",
+      "add": "Dienst toevoegen",
+      "create": "Maken",
+      "note": "Een nieuwe checklist geldt enkel voor nieuwe opdrachten; bestaande opdrachten houden hun eigen taken."
+    },
+    "activity": {
+      "title": "Activiteitengeschiedenis",
+      "empty": "Nog geen activiteit."
+    },
+    "forbidden": "Je hebt geen toegang tot deze pagina.",
+    "errors": {
+      "INVALID": "Controleer de invoer: teksten hebben een minimale lengte nodig, de tijd moet een echte lokale tijd zijn en de checklist heeft 1–12 taken van 3–80 tekens.",
+      "NOT_FOUND": "Dat item bestaat niet.",
+      "INACTIVE": "Dat item staat uit.",
+      "BAD_STATE": "Deze actie is niet mogelijk in de huidige status.",
+      "WRONG_TECH": "Deze opdracht is aan een andere technicus toegewezen.",
+      "TECH_BUSY": "Die technicus heeft al een afspraak in dit tijdslot.",
+      "TASKS_OPEN": "Vink alle checklisttaken af en schrijf een samenvatting voor je afrondt.",
+      "TOO_MANY_PHOTOS": "Drie foto's is het maximum voor een opdracht.",
+      "BAD_PHOTO": "Enkel JPEG-, PNG- of WebP-afbeeldingen tot 600 KB worden aanvaard, ter plaatse.",
+      "DUPLICATE": "Die naam bestaat al.",
+      "PAST": "Kies een tijdstip in de toekomst."
+    }
   },
-  "errors": { "notFound": "Pagina niet gevonden", "home": "Terug naar home" }
+  "errors": {
+    "notFound": "Pagina niet gevonden",
+    "home": "Terug naar home"
+  }
 }

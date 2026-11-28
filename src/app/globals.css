@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
-/* DeliveryDesk identity: night blue and signal orange. */
+/* FieldOps identity: workshop teal on slate. */
 :root {
-  --bg: #f4f6fa;
+  --bg: #f3f6f6;
   --surface: #ffffff;
-  --ink: #1c2433;
+  --ink: #1f2d2e;
   --muted: #55607a;
-  --line: #dbe1ec;
-  --brass: #c2410c;
+  --line: #d5e0df;
+  --brass: #0f766e;
   --brass-ink: #ffffff;
-  --charcoal: #1c2433;
+  --charcoal: #1f2d2e;
   --danger: #a3261c;
   --ok: #2f6b3a;
 }
@@ -57,9 +57,3 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 .err { color: var(--danger); font-size: .9rem; margin-top: .25rem; }
 
 @media print { .no-print { display: none !important; } }
-
-/* Map markers (Leaflet divIcon): P pickup, D delivery address, V vehicle. */
-.dd-marker { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9999px; border: 2px solid #fff; color: #fff; font-weight: 700; font-size: 13px; box-shadow: 0 1px 4px rgba(0, 0, 0, .45); }
-.dd-P { background: #1c2433; }
-.dd-D { background: #c2410c; }
-.dd-V { background: #0f766e; }

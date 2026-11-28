@@ -1,30 +1,217 @@
 {
-  "meta": { "homeTitle": "DeliveryDesk Démo – demandez une livraison par coursier et suivez-la", "homeDesc": "Service de coursier de démonstration : demandez une livraison, obtenez un lien de suivi privé avec une fenêtre estimée et suivez une carte simulée.", "trackTitle": "Suivre votre livraison", "driverTitle": "Missions du chauffeur" },
-  "nav": { "request": "Demander une livraison", "track": "Suivre ma livraison", "admin": "Connexion personnel", "language": "Langue" },
-  "demoBanner": "Site de démonstration – coursier fictif. Les positions sur la carte sont simulées (pas de GPS, pas de suivi réel) et les heures sont des estimations, pas des promesses.",
+  "meta": {
+    "homeTitle": "FieldOps Démo – demandez une intervention et suivez-la",
+    "homeDesc": "Entreprise de démonstration d'interventions techniques : demandez une visite, recevez un lien privé avec la plage de rendez-vous et lisez ce qui a été fait."
+  },
+  "nav": {
+    "request": "Demander une visite",
+    "admin": "Connexion équipe",
+    "language": "Langue"
+  },
+  "demoBanner": "Site de démonstration – entreprise fictive d'interventions techniques. Personne n'est suivi : les techniciens mettent leur statut à jour à la main et les plages de rendez-vous sont des plans, pas des promesses.",
+  "footer": {
+    "demo": "FieldOps est une démo de portfolio. Toutes les entreprises et données sont fictives ; rien n'est suivi.",
+    "privacy": "Notice de confidentialité (espace réservé)"
+  },
   "home": {
-    "title": "Demander une livraison", "lead": "Dites-nous où récupérer et où livrer. Vous recevez un lien de suivi privé avec une fenêtre de livraison estimée.", "you": "Vos coordonnées", "name": "Votre nom", "email": "E-mail", "route": "Trajet", "pickup": "Adresse de collecte", "drop": "Adresse de livraison", "zone": "Zone de livraison", "note": "Remarque pour le chauffeur (facultatif)", "fee": "Le tarif dépend de la zone et est indiqué à côté.", "submit": "Demander la livraison", "submitting": "Envoi…", "demoNote": "Démo : aucun e-mail n'est envoyé, rien n'est facturé et la carte utilise des coordonnées simulées.",
-    "errors": { "INVALID": "Vérifiez le formulaire : les noms demandent 2 caractères, les adresses 5 et l'e-mail doit être valide.", "NOT_FOUND": "Cette zone n'existe pas.", "INACTIVE": "Nous ne livrons pas dans cette zone pour le moment.", "generic": "Une erreur est survenue. Veuillez réessayer." }
+    "title": "Demandez une intervention",
+    "lead": "Dites-nous ce qui ne va pas et où. Vous recevez un lien privé pour suivre l'intervention, la plage de rendez-vous et ce qui a été fait.",
+    "you": "Vos coordonnées",
+    "name": "Votre nom",
+    "email": "E-mail",
+    "job": "L'intervention",
+    "service": "Service",
+    "minutes": "environ {min} min",
+    "address": "Adresse du lieu",
+    "description": "Quel est le problème ?",
+    "submit": "Demander la visite",
+    "submitting": "Envoi…",
+    "demoNote": "Démo : aucun e-mail n'est envoyé et rien n'est facturé.",
+    "privacyNote": "Nous ne gardons que votre nom, votre e-mail, l'adresse du lieu et votre description, pour réaliser cette intervention.",
+    "errors": {
+      "INVALID": "Vérifiez le formulaire : les noms demandent 2 caractères, l'adresse 5, la description 10 et l'e-mail doit être valide.",
+      "NOT_FOUND": "Ce service n'existe pas.",
+      "INACTIVE": "Nous ne proposons pas ce service pour le moment.",
+      "generic": "Une erreur s'est produite. Veuillez réessayer."
+    }
   },
   "track": {
-    "title": "Votre livraison", "thanks": "Merci, votre livraison est demandée. Gardez cette page pour la suivre.", "no": "Livraison", "status": "Statut", "window": "Fenêtre de livraison estimée : {from} – {to}", "windowNote": "Il s'agit d'une estimation basée sur la distance et une marge de collecte, pas d'une promesse.", "late": "Cette livraison prend plus de temps que prévu.", "driver": "Votre chauffeur : {name} ({vehicle})", "noDriver": "Aucun chauffeur n'a encore été attribué.", "from": "De", "to": "Vers", "fee": "Frais de livraison", "map": "Positions simulées – pas de vrai GPS. Données cartographiques © contributeurs OpenStreetMap.", "mapNote": "Collecte (P), adresse de livraison (D) et véhicule (V, seulement en route). La position du véhicule est simulée.", "history": "Historique", "received": "Reçu par {name}", "failed": "Tentative de livraison échouée : {reason}", "position": "Position simulée {n} sur {total}", "keep": "Conservez ce lien privé :", "demoNote": "Démo : cette page s'actualise toutes les quelques secondes.",
-    "steps": { "PENDING": "Demande reçue", "ASSIGNED": "Chauffeur attribué", "ACCEPTED": "Chauffeur a accepté", "PICKED_UP": "Collecté", "IN_TRANSIT": "En route", "DELIVERED": "Livré", "FAILED": "Tentative échouée", "RETURNED": "Retourné à l'expéditeur", "CANCELLED": "Annulé" }
+    "title": "Votre intervention",
+    "thanks": "Merci, votre demande est reçue. Gardez cette page pour suivre l'intervention.",
+    "keep": "Gardez ce lien privé :",
+    "service": "Service",
+    "address": "Lieu",
+    "description": "Problème",
+    "window": "Plage de rendez-vous : {from} – {to}",
+    "windowNote": "Le technicien arrive quelque part dans cette plage. C'est un plan, pas une promesse.",
+    "noWindow": "Pas encore de rendez-vous : nous en planifions un et cette page l'affichera.",
+    "overdue": "La plage est passée et le technicien n'est pas encore arrivé. Nous nous excusons pour le retard.",
+    "technician": "Votre technicien : {name}",
+    "noTechnician": "Aucun technicien n'est encore assigné.",
+    "checklist": "Checklist : {done} tâches sur {total} faites",
+    "summary": "Ce qui a été fait",
+    "cancelled": "Annulé : {reason}",
+    "history": "Historique",
+    "demoNote": "Démo : cette page se rafraîchit toutes les quelques secondes.",
+    "locationNote": "Nous ne suivons jamais la position du technicien. Le technicien appuie lui-même sur les boutons au départ et à l'arrivée.",
+    "steps": {
+      "REQUESTED": "Demande reçue",
+      "SCHEDULED": "Rendez-vous planifié",
+      "EN_ROUTE": "Technicien en route",
+      "ON_SITE": "Technicien sur place",
+      "COMPLETED": "Terminé",
+      "CANCELLED": "Annulé"
+    }
   },
-  "manage": { "title": "Suivre ma livraison", "lead": "Collez votre lien privé ou votre code.", "code": "Lien ou code de suivi", "go": "Ouvrir le suivi" },
-  "footer": { "demo": "DeliveryDesk est une démo de portfolio. Toutes les entreprises et données sont fictives ; les positions sur la carte sont simulées.", "privacy": "Politique de confidentialité (espace réservé)" },
-  "login": { "title": "Connexion personnel", "email": "E-mail", "password": "Mot de passe", "submit": "Se connecter", "demoHint": "Comptes de démo : owner@deliverydesk.demo, dispatch@deliverydesk.demo ou driver1@deliverydesk.demo, mot de passe demo1234", "invalid": "E-mail ou mot de passe incorrect." },
-  "driver": { "title": "Vos missions", "hello": "Bonjour {name}", "none": "Aucune mission pour le moment.", "noProfile": "Ce compte n'est pas lié à un profil de chauffeur.", "pickup": "Collecter", "drop": "Livrer à", "customer": "Client", "note": "Remarque", "window": "Fenêtre", "accept": "Accepter la mission", "pickedUp": "Collecté", "start": "Commencer à rouler", "simulate": "Simuler la position suivante", "arrived": "Arrivé à l'adresse de livraison.", "deliver": "Livré", "recipient": "Reçu par", "fail": "Livraison impossible", "reason": "Motif", "returned": "Marquer comme retourné", "position": "Position simulée {n} sur {total}", "simulatedNote": "Les positions sont simulées : il n'y a aucun suivi GPS en arrière-plan.", "done": "Terminé.", "failedWaiting": "Livraison échouée : rapportez le colis, puis marquez-le comme retourné." },
+  "login": {
+    "title": "Connexion équipe",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "demoHint": "Comptes démo : owner@fieldops.demo, dispatch@fieldops.demo ou tech1@fieldops.demo, mot de passe demo1234",
+    "invalid": "E-mail ou mot de passe incorrect."
+  },
+  "tech": {
+    "title": "Vos visites",
+    "hello": "Bonjour {name}",
+    "none": "Aucune visite prévue pour le moment.",
+    "noProfile": "Cette connexion n'est pas liée à un profil de technicien.",
+    "address": "Adresse",
+    "description": "Problème",
+    "window": "Plage",
+    "start": "Je suis en route",
+    "arrive": "Je suis arrivé",
+    "checklist": "Checklist",
+    "notes": "Notes (internes)",
+    "notePlaceholder": "Écrivez une note pour le bureau…",
+    "addNote": "Ajouter la note",
+    "draftKept": "Le brouillon reste sur cet appareil jusqu'à l'envoi.",
+    "photos": "Photos (facultatif)",
+    "photoLabel": "Ajouter une photo",
+    "photoHint": "JPEG, PNG ou WebP, jusqu'à 600 Ko, 3 au maximum.",
+    "addPhoto": "Ajouter la photo",
+    "summary": "Résumé pour le client",
+    "complete": "Terminer l'intervention",
+    "connectivity": "Cette page a besoin d'une connexion internet pour enregistrer. Les notes en cours de saisie restent sur cet appareil jusqu'à l'envoi ; rien d'autre n'est stocké hors ligne.",
+    "offline": "Vous êtes hors ligne. Rien n'est enregistré tant que la connexion n'est pas revenue ; votre brouillon de note reste sur cet appareil.",
+    "locationNote": "Votre position n'est jamais suivie. Les boutons sont les seules mises à jour de statut.",
+    "done": "Fait.",
+    "notYet": "Cochez toutes les tâches avant de terminer."
+  },
   "admin": {
-    "nav": { "dashboard": "Tableau de bord", "deliveries": "Livraisons", "map": "Carte", "drivers": "Chauffeurs", "zones": "Zones", "activity": "Activité", "signOut": "Se déconnecter" },
-    "dashboard": { "title": "Tableau de bord du dispatcheur", "active": "Livraisons actives", "pending": "En attente d'un chauffeur", "late": "Missions en retard", "rate": "Taux de réussite (7 jours)", "delivered": "Livrées (7 jours)", "failed": "Échouées ou retournées (7 jours)", "workload": "Charge des chauffeurs", "driver": "Chauffeur", "holding": "Missions en cours", "capacity": "Capacité", "none": "Rien pour l'instant." },
-    "deliveries": { "title": "Livraisons", "filter": "Filtrer", "all": "Tous les statuts", "no": "N°", "customer": "Client", "zone": "Zone", "status": "Statut", "driver": "Chauffeur", "window": "Fenêtre", "empty": "Aucune livraison.", "new": "Créer une livraison (commande par téléphone)", "assignTo": "Attribuer à", "assign": "Attribuer", "unassigned": "Non attribuée", "open": "Ouvrir", "create": "Créer", "late": "en retard" },
-    "detail": { "title": "Livraison", "back": "Retour aux livraisons", "pickup": "Collecte", "drop": "Adresse de livraison", "fee": "Tarif", "zone": "Zone", "distance": "Distance simulée", "window": "Fenêtre estimée", "assignTitle": "Chauffeur", "history": "Historique", "actions": "Au nom du chauffeur", "accept": "Accepter", "pickedUp": "Collecté", "start": "Commencer à rouler", "simulate": "Simuler la position suivante", "deliver": "Livré", "recipient": "Reçu par", "fail": "Échoué", "reason": "Motif", "returned": "Marquer comme retourné", "cancel": "Annuler la livraison", "track": "Page de suivi du client", "done": "Terminé.", "arrivedNote": "À l'adresse de livraison (simulé)." },
-    "map": { "title": "Carte en direct (simulée)", "legend": "P collecte · D adresse de livraison · V véhicule (simulé, seulement en route)", "none": "Aucune livraison active.", "simulated": "Positions simulées – pas de vrai GPS. Données cartographiques © contributeurs OpenStreetMap." },
-    "drivers": { "title": "Chauffeurs", "name": "Nom", "vehicle": "Véhicule", "capacity": "Capacité (missions simultanées)", "active": "Actif", "save": "Enregistrer", "add": "Ajouter un chauffeur", "create": "Créer", "login": "Compte", "none": "aucun compte lié", "note": "Réduire la capacité ne retire jamais de missions ; un chauffeur avec des missions ne peut pas être désactivé." },
-    "zones": { "title": "Zones de livraison", "name": "Nom", "fee": "Tarif (EUR)", "active": "Actif", "lat": "Latitude du centre (simulée)", "lon": "Longitude du centre (simulée)", "save": "Enregistrer", "add": "Ajouter une zone", "create": "Créer", "note": "Les nouveaux tarifs ne s'appliquent qu'aux nouvelles livraisons." },
-    "activity": { "title": "Historique d'activité", "empty": "Aucune activité pour l'instant." },
-    "errors": { "INVALID": "Saisie invalide.", "NOT_FOUND": "Introuvable.", "INACTIVE": "{sku} n'est pas actif.", "DRIVER_FULL": "{sku} a déjà le nombre maximum de missions.", "BAD_STATE": "Impossible dans l'état actuel de la livraison.", "WRONG_DRIVER": "Cette mission appartient à un autre chauffeur.", "NOT_ARRIVED": "Le véhicule n'est pas encore à l'adresse de livraison (simulez les positions restantes).", "SAME_DRIVER": "Ce chauffeur est déjà attribué.", "DUPLICATE": "{sku} existe déjà." },
-    "forbidden": "Vous n'avez pas accès à cette page."
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "jobs": "Interventions",
+      "schedule": "Planning",
+      "technicians": "Techniciens",
+      "services": "Services",
+      "activity": "Activité",
+      "signOut": "Se déconnecter"
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "open": "Interventions ouvertes",
+      "unscheduled": "En attente d'une date",
+      "today": "Rendez-vous aujourd'hui",
+      "overdue": "En retard",
+      "completed": "Terminées",
+      "rate": "Taux d'achèvement",
+      "workload": "Charge des techniciens",
+      "technician": "Technicien",
+      "holding": "Rendez-vous ouverts",
+      "todayJobs": "aujourd'hui"
+    },
+    "jobs": {
+      "title": "Interventions",
+      "filter": "Filtrer",
+      "all": "Tous les statuts",
+      "no": "N°",
+      "customer": "Client",
+      "service": "Service",
+      "status": "Statut",
+      "technician": "Technicien",
+      "appointment": "Rendez-vous",
+      "empty": "Aucune intervention.",
+      "new": "Créer une intervention (demande téléphonique)",
+      "create": "Créer",
+      "open": "Ouvrir",
+      "overdue": "en retard",
+      "unassigned": "Non assigné"
+    },
+    "detail": {
+      "title": "Intervention",
+      "back": "Retour aux interventions",
+      "site": "Lieu",
+      "duration": "Durée prévue",
+      "scheduleTitle": "Rendez-vous",
+      "technician": "Technicien",
+      "start": "Début (heure de Bruxelles)",
+      "startHelp": "Saisissez l'heure locale belge. La plage se termine après la durée prévue du service.",
+      "schedule": "Planifier",
+      "reschedule": "Replanifier",
+      "cancel": "Annuler l'intervention",
+      "reason": "Motif",
+      "checklist": "Checklist",
+      "notes": "Notes",
+      "noNotes": "Pas encore de notes.",
+      "addNote": "Ajouter la note",
+      "photos": "Photos",
+      "noPhotos": "Aucune photo.",
+      "history": "Historique",
+      "track": "Page de suivi du client",
+      "done": "Fait.",
+      "summary": "Résumé de fin d'intervention"
+    },
+    "schedule": {
+      "title": "Planning",
+      "empty": "Aucun rendez-vous planifié.",
+      "note": "Rendez-vous planifiés ou en cours, par technicien. Un technicien ne peut jamais avoir deux rendez-vous qui se chevauchent."
+    },
+    "technicians": {
+      "title": "Techniciens",
+      "name": "Nom",
+      "skills": "Compétences",
+      "active": "Actif",
+      "save": "Enregistrer",
+      "add": "Ajouter un technicien",
+      "create": "Créer",
+      "login": "Connexion",
+      "none": "aucune connexion liée",
+      "note": "Un technicien avec des rendez-vous ouverts ne peut pas être désactivé. Les connexions sont créées par le propriétaire en dehors de cette démo."
+    },
+    "services": {
+      "title": "Services",
+      "name": "Nom",
+      "duration": "Durée (minutes)",
+      "checklist": "Checklist",
+      "checklistHelp": "Une tâche par ligne, 1 à 12 tâches.",
+      "active": "Actif",
+      "save": "Enregistrer",
+      "add": "Ajouter un service",
+      "create": "Créer",
+      "note": "Une nouvelle checklist ne s'applique qu'aux nouvelles interventions ; les interventions existantes gardent leurs tâches."
+    },
+    "activity": {
+      "title": "Historique d'activité",
+      "empty": "Pas encore d'activité."
+    },
+    "forbidden": "Vous n'avez pas accès à cette page.",
+    "errors": {
+      "INVALID": "Vérifiez la saisie : les textes demandent une longueur minimale, l'heure doit être une heure locale réelle et la checklist demande 1 à 12 tâches de 3 à 80 caractères.",
+      "NOT_FOUND": "Cet élément n'existe pas.",
+      "INACTIVE": "Cet élément est désactivé.",
+      "BAD_STATE": "Cette action n'est pas possible dans le statut actuel.",
+      "WRONG_TECH": "Cette intervention est assignée à un autre technicien.",
+      "TECH_BUSY": "Ce technicien a déjà un rendez-vous dans ce créneau.",
+      "TASKS_OPEN": "Cochez toutes les tâches et écrivez un résumé avant de terminer.",
+      "TOO_MANY_PHOTOS": "Trois photos, c'est le maximum pour une intervention.",
+      "BAD_PHOTO": "Seules les images JPEG, PNG ou WebP jusqu'à 600 Ko sont acceptées, sur place.",
+      "DUPLICATE": "Ce nom existe déjà.",
+      "PAST": "Choisissez un moment dans le futur."
+    }
   },
-  "errors": { "notFound": "Page introuvable", "home": "Retour à l'accueil" }
+  "errors": {
+    "notFound": "Page introuvable",
+    "home": "Retour à l'accueil"
+  }
 }

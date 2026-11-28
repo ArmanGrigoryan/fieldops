@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 
-export type Role = "OWNER" | "STAFF" | "DRIVER";
+export type Role = "OWNER" | "STAFF" | "TECH";
 
 /** Server-side guard. Redirects to login when signed out, to the dashboard when the role is not allowed. */
 export async function requireUser(lang: string, roles?: Role[]) {
