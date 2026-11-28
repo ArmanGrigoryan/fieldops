@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  STAFF // dispatcher
+  TECH
+}
+
+enum JobStatus {
+  REQUESTED // waiting for an appointment
+  SCHEDULED // technician and appointment window set
+  EN_ROUTE // technician set off (manual button, no tracking)
+  ON_SITE // technician arrived (manual button)
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           String      @id @default(cuid())
+  email        String      @unique
+  name         String
+  passwordHash String
+  role         Role        @default(STAFF)
+  createdAt    DateTime    @default(now())
+  technician   Technician?
+}
+
+model ServiceType {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  /// Planned duration; the appointment window is start + duration.
+  durationMin Int
+  /// Checklist template, one entry per task; copied onto every new job.
+  checklist   String[]
+  active      Boolean  @default(true)
+  jobs        Job[]
+}
+
+model Technician {
+  id     String   @id @default(cuid())
+  name   String
+  skills String   @default("")
+  active Boolean  @default(true)
+  userId String?  @unique
+  user   User?    @relation(fields: [userId], references: [id])
+  jobs   Job[]
+}
+
+model Job {
+  id            String      @id @default(cuid())
+  jobNo         Int         @unique @default(autoincrement())
+  /// Private link for the customer's progress page.
+  token         String      @unique
+  customerName  String
+  customerEmail String
+  /// Only what is needed to do the job: where it is and what is wrong.
+  siteAddress   String
+  description   String
+  serviceTypeId String
+  serviceType   ServiceType @relation(fields: [serviceTypeId], references: [id])
+  status        JobStatus   @default(REQUESTED)
+  technicianId  String?
+  technician    Technician? @relation(fields: [technicianId], references: [id])
+  /// Appointment window (UTC). Set together with the technician.
+  startsAt      DateTime?
+  endsAt        DateTime?
+  completionSummary String?
+  cancelReason  String?
+  locale        String      @default("en")
+  createdAt     DateTime    @default(now())
+  completedAt   DateTime?
+  tasks         JobTask[]
+  notes         JobNote[]
+  photos        JobPhoto[]
+  events        JobEvent[]
+
+  @@index([status])
+  @@index([technicianId, status])
+}
+
+model JobTask {
+  id       String  @id @default(cuid())
+  jobId    String
+  job      Job     @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  position Int
+  label    String
+  done     Boolean @default(false)
+}
+
+model JobNote {
+  id        String   @id @default(cuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  author    String
+  text      String
+  createdAt DateTime @default(now())
+}
+
+/// Optional photos, stored in the database (small images only) and served only to signed-in staff and technicians.
+model JobPhoto {
+  id        String   @id @default(cuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  mime      String
+  bytes     Bytes
+  sizeBytes Int
+  author    String
+  createdAt DateTime @default(now())
+}
+
+model JobEvent {
+  id         String     @id @default(cuid())
+  jobId      String
+  job        Job        @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  fromStatus JobStatus?
+  toStatus   JobStatus
+  actor      String
+  note       String?
+  createdAt  DateTime   @default(now())
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  actor     String
+  action    String
+  entity    String
+  entityId  String?
+  detail    String?
+  createdAt DateTime @default(now())
+}
