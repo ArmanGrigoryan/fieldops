@@ -4,7 +4,7 @@
 
 ## Links
 - Repo: https://github.com/ArmanGrigoryan/fieldops (branch `main`)
-- Live demo: LIVE_URL (Vercel Hobby + Neon free Postgres)
+- Live demo: https://fieldops-six-omega.vercel.app (Vercel Hobby + Neon free Postgres)
 - Demo logins (fake, password `demo1234`): `owner@fieldops.demo`, `dispatch@fieldops.demo`, `tech1@fieldops.demo` (Ilse), `tech2@…` (Omar), `tech3@…` (Pieter)
 
 ## Architecture
@@ -19,7 +19,7 @@ Not an offline app: it needs a connection to save. Only an unsent note draft is 
 ## Verified (actually run)
 - `npx vitest run`: 32 passed (13 rules incl. Brussels time conversion across winter/summer, the DST gap, overlap and overdue boundaries, photo sniffing; 19 integration: checklist copied from the service, validation, windows and history, Brussels input parsing, overlap refused but back-to-back allowed, 5 simultaneous bookings of one slot -> exactly 1, the database exclusion constraint itself refusing an overlap, cancel frees the slot, full workflow with WRONG_TECH and no-skipping, TASKS_OPEN, checklist/notes/photo gates, photo limit under 5 simultaneous uploads, fake images refused, customer view hides notes and photos, statistics, setup validation, new checklists for new jobs only).
 - Playwright e2e locally: 8 passed (EN/NL/FR + SEO + 404; login guards and role redirects; customer request and progress page; dispatcher scheduling and a refused overlap; technician on a 390px phone: note draft surviving a reload, on my way, arrived, completion refused with open tasks, fake photo refused, real photo stored, checklist, complete; customer sees summary and 4 of 4 with no notes or photos; photo route 200 for staff and 401 anonymously; dashboard and schedule; owner adds a service with checklist and a technician).
-- Playwright e2e against the production URL: PROD_RESULT.
+- Playwright e2e against the production URL: 8 passed (all in one run).
 - `npm run build`, `npx tsc --noEmit`, `npx eslint src prisma` clean; `node scripts/check-i18n.mjs` ok (175 keys per language).
 
 ## Known limitations
